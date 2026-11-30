@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://rnpb2j1mdx4k"]
+
+[ext_resource type="AudioStream" uid="uid://o41kc7jvuexh" path="res://Resources/the_end_8bit.mp3" id="1_ql375"]
+
+[node name="ambient" type="Node" unique_id=1406281262]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1013090115]
+stream = ExtResource("1_ql375")
+volume_db = -16.208
+autoplay = true

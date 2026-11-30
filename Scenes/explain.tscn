@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://cypcdkadbl67"]
+
+[ext_resource type="Texture2D" uid="uid://ktvjav6ko5hm" path="res://Assets/Última Transmissão_ Digite ou Morra.png" id="1_ujdix"]
+[ext_resource type="FontFile" uid="uid://3b6yoec7kn7a" path="res://Resources/BigBlueTerm437NerdFontMono-Regular.ttf" id="2_2iqu0"]
+[ext_resource type="StyleBox" uid="uid://d0hoeqymjv85" path="res://Resources/button_normal.tres" id="3_150y5"]
+[ext_resource type="StyleBox" uid="uid://d1mm2kjml0na1" path="res://Resources/button_pressed.tres" id="4_150y5"]
+[ext_resource type="StyleBox" uid="uid://ccvki26o78276" path="res://Resources/button_hover.tres" id="5_vjl57"]
+[ext_resource type="Script" uid="uid://dchtgbr44j6wk" path="res://Scripts/explain.gd" id="6_vjl57"]
+
+[node name="explain" type="Control" unique_id=704507201]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("6_vjl57")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=163159582]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_ujdix")
+
+[node name="exit" type="Button" parent="TextureRect" unique_id=929472367]
+layout_mode = 0
+offset_left = 1691.0
+offset_top = 976.0
+offset_right = 1834.0
+offset_bottom = 1016.0
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("2_2iqu0")
+theme_override_styles/normal = ExtResource("3_150y5")
+theme_override_styles/pressed = ExtResource("4_150y5")
+theme_override_styles/hover = ExtResource("5_vjl57")
+text = "JOGAR"
+
+[connection signal="pressed" from="TextureRect/exit" to="." method="_on_exit_pressed"]

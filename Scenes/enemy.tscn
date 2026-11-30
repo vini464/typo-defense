@@ -1,0 +1,174 @@
+[gd_scene format=3 uid="uid://7nayccw5hsef"]
+
+[ext_resource type="Script" uid="uid://du6h84wktgkgs" path="res://Scripts/enemy.gd" id="1_1f0kj"]
+[ext_resource type="Texture2D" uid="uid://b5fuyj6qvrerb" path="res://Assets/postApocalypse/Enemies/Zombie_Small/Zombie_Small_Up_Walk-Sheet6.png" id="2_1f0kj"]
+[ext_resource type="Texture2D" uid="uid://c43ydgt14hjop" path="res://Assets/postApocalypse/Enemies/Zombie_Small/Zombie_Small_Up_First-Attack-Sheet4.png" id="2_afpow"]
+[ext_resource type="LabelSettings" uid="uid://clf1ol7njphrg" path="res://Resources/new_label_settings.tres" id="4_287tu"]
+[ext_resource type="AudioStream" uid="uid://bhl3dtosvqb3y" path="res://Resources/04_zombey.mp3" id="5_0830c"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8uf12"]
+atlas = ExtResource("2_afpow")
+region = Rect2(0, 0, 14, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_po0sg"]
+atlas = ExtResource("2_afpow")
+region = Rect2(14, 0, 14, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_haro7"]
+atlas = ExtResource("2_afpow")
+region = Rect2(28, 0, 14, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_56vhr"]
+atlas = ExtResource("2_afpow")
+region = Rect2(42, 0, 14, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_afpow"]
+atlas = ExtResource("2_1f0kj")
+region = Rect2(0, 0, 13, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_287tu"]
+atlas = ExtResource("2_1f0kj")
+region = Rect2(13, 0, 13, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0830c"]
+atlas = ExtResource("2_1f0kj")
+region = Rect2(26, 0, 13, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ghaa6"]
+atlas = ExtResource("2_1f0kj")
+region = Rect2(39, 0, 13, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1dp5w"]
+atlas = ExtResource("2_1f0kj")
+region = Rect2(52, 0, 13, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_auwsv"]
+atlas = ExtResource("2_1f0kj")
+region = Rect2(65, 0, 13, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8uf12"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8uf12")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_po0sg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_haro7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_56vhr")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_afpow")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_287tu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0830c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ghaa6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1dp5w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_auwsv")
+}],
+"loop": true,
+"name": &"walking",
+"speed": 10.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_afpow"]
+radius = 19.0
+height = 38.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1f0kj"]
+bg_color = Color(0.011561356, 0.011561356, 0.011561356, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="Curve" id="Curve_jmbx2"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="Enemy" type="CharacterBody2D" unique_id=690007941]
+script = ExtResource("1_1f0kj")
+
+[node name="sprite" type="AnimatedSprite2D" parent="." unique_id=625010449]
+position = Vector2(-1, -2)
+scale = Vector2(5, 5)
+sprite_frames = SubResource("SpriteFrames_8uf12")
+animation = &"attack"
+autoplay = "walking"
+frame = 3
+frame_progress = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=673144788]
+position = Vector2(-4, 22)
+shape = SubResource("CapsuleShape2D_afpow")
+
+[node name="Control" type="Control" parent="." unique_id=1898979486]
+layout_mode = 3
+anchors_preset = 0
+offset_top = 71.0
+offset_bottom = 71.0
+
+[node name="CodeLabel" type="Label" parent="Control" unique_id=571123112]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -31.0
+offset_top = -136.0
+offset_right = 35.0
+offset_bottom = -113.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_1f0kj")
+text = "Example"
+label_settings = ExtResource("4_287tu")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="explosion" type="Node2D" parent="." unique_id=394436044]
+
+[node name="explosionfx" type="CPUParticles2D" parent="explosion" unique_id=1513315761]
+emitting = false
+amount = 60
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 50.0
+initial_velocity_max = 100.0
+scale_amount_min = 2.0
+scale_amount_max = 5.0
+scale_amount_curve = SubResource("Curve_jmbx2")
+
+[node name="AttackCooldown" type="Timer" parent="." unique_id=1123448611]
+autostart = true
+
+[node name="audio" type="AudioStreamPlayer2D" parent="." unique_id=50689364]
+stream = ExtResource("5_0830c")
+
+[node name="sfx" type="Timer" parent="." unique_id=1328483268]
+autostart = true
+
+[connection signal="timeout" from="AttackCooldown" to="." method="_on_attack_cooldown_timeout"]
+[connection signal="timeout" from="sfx" to="." method="_on_sfx_timeout"]

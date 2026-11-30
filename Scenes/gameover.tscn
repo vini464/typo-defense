@@ -1,0 +1,122 @@
+[gd_scene format=3 uid="uid://lpudn3mf2osf"]
+
+[ext_resource type="Script" uid="uid://b0n8aj33vqedt" path="res://Scripts/gameover.gd" id="1_6kwjr"]
+[ext_resource type="FontFile" uid="uid://3b6yoec7kn7a" path="res://Resources/BigBlueTerm437NerdFontMono-Regular.ttf" id="1_qpupn"]
+[ext_resource type="Texture2D" uid="uid://c4r11xybetyla" path="res://Assets/gameover.png" id="2_bb3cs"]
+[ext_resource type="StyleBox" uid="uid://d0hoeqymjv85" path="res://Resources/button_normal.tres" id="2_qpupn"]
+[ext_resource type="StyleBox" uid="uid://ccvki26o78276" path="res://Resources/button_hover.tres" id="4_6kwjr"]
+[ext_resource type="StyleBox" uid="uid://d1mm2kjml0na1" path="res://Resources/button_pressed.tres" id="5_6kwjr"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_6kwjr"]
+font = ExtResource("1_qpupn")
+
+[node name="gameover" type="Control" unique_id=1044854049]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6kwjr")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=767442935]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_bb3cs")
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="TextureRect" unique_id=379914087]
+layout_mode = 0
+offset_left = 728.0
+offset_top = 339.0
+offset_right = 1204.0
+offset_bottom = 488.0
+size_flags_vertical = 6
+
+[node name="KillLabel" type="Label" parent="TextureRect/VBoxContainer2" unique_id=581641913]
+layout_mode = 2
+size_flags_vertical = 6
+text = "KILLS XX"
+label_settings = SubResource("LabelSettings_6kwjr")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ElapsedTimeLabel" type="Label" parent="TextureRect/VBoxContainer2" unique_id=1736191333]
+layout_mode = 2
+size_flags_vertical = 6
+text = "Viveu por XX.XX "
+label_settings = SubResource("LabelSettings_6kwjr")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WPMLabel" type="Label" parent="TextureRect/VBoxContainer2" unique_id=1596297185]
+layout_mode = 2
+size_flags_vertical = 6
+text = "XX WPM"
+label_settings = SubResource("LabelSettings_6kwjr")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MWPM" type="Label" parent="TextureRect/VBoxContainer2" unique_id=306992074]
+layout_mode = 2
+size_flags_vertical = 6
+text = "XX WPM"
+label_settings = SubResource("LabelSettings_6kwjr")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Precision" type="Label" parent="TextureRect/VBoxContainer2" unique_id=1420571461]
+layout_mode = 2
+size_flags_vertical = 6
+text = "XX WPM"
+label_settings = SubResource("LabelSettings_6kwjr")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TextureRect" unique_id=935835938]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -238.0
+offset_top = 59.0
+offset_right = 240.0
+offset_bottom = 396.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="revive" type="Button" parent="TextureRect/VBoxContainer" unique_id=867856743]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("1_qpupn")
+theme_override_styles/normal = ExtResource("2_qpupn")
+theme_override_styles/pressed = ExtResource("5_6kwjr")
+theme_override_styles/hover = ExtResource("4_6kwjr")
+text = "REVIVER"
+
+[node name="menu" type="Button" parent="TextureRect/VBoxContainer" unique_id=105803849]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("1_qpupn")
+theme_override_styles/normal = ExtResource("2_qpupn")
+theme_override_styles/pressed = ExtResource("5_6kwjr")
+theme_override_styles/hover = ExtResource("4_6kwjr")
+text = " MENU INICIAL "
+
+[node name="exit" type="Button" parent="TextureRect/VBoxContainer" unique_id=1979564632]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("1_qpupn")
+theme_override_styles/normal = ExtResource("2_qpupn")
+theme_override_styles/pressed = ExtResource("5_6kwjr")
+theme_override_styles/hover = ExtResource("4_6kwjr")
+text = "SAIR"
+
+[connection signal="pressed" from="TextureRect/VBoxContainer/revive" to="." method="_on_revive_pressed"]
+[connection signal="pressed" from="TextureRect/VBoxContainer/menu" to="." method="_on_menu_pressed"]
+[connection signal="pressed" from="TextureRect/VBoxContainer/exit" to="." method="_on_exit_pressed"]

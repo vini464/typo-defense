@@ -1,0 +1,6 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://clf1ol7njphrg"]
+
+[ext_resource type="FontFile" uid="uid://3b6yoec7kn7a" path="res://Resources/BigBlueTerm437NerdFontMono-Regular.ttf" id="1_sf7bm"]
+
+[resource]
+font = ExtResource("1_sf7bm")
